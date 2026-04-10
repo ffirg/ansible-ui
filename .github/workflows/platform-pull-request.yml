@@ -175,19 +175,6 @@ jobs:
           name: pr_number
           path: pr_number.txt
 
-  platform-ui-image:
-    name: Platform UI Image
-    needs: packages
-    uses: ./.github/workflows/image.yml
-    with:
-      build-directory: platform
-      build-script: build
-      docker-context: platform
-      docker-file: platform/Dockerfile
-      docker-target: platform-ui
-      docker-image: platform-ui
-      upload-artifact: true
-
   hub-insights:
     name: Hub Insights Checks
     runs-on: ubuntu-latest
