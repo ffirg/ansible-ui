@@ -321,14 +321,11 @@ jobs:
 
       - name: Copy snapshots into repo
         run: |
-          # Each artifact contains the snapshot directory structure
-          # e.g., snapshot-artifacts/playwright-snapshots-1/tests/visual/...-snapshots/*.png
           for dir in snapshot-artifacts/playwright-snapshots-*/; do
             [ -d "$dir" ] || continue
-            # Copy all snapshot files, preserving directory structure relative to playwright/
-            if [ -d "${dir}tests" ]; then
-              cp -r "${dir}tests/" playwright/tests/
-            fi
+            # Not every shard produces snapshots, so check before copying
+            compgen -G "${dir}"*-snapshots/ > /dev/null 2>&1 || continue
+            cp -r "${dir}"*-snapshots/ playwright/tests/visual/
           done
           rm -rf snapshot-artifacts
 
@@ -336,7 +333,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add playwright/tests/visual/**/*-snapshots/*.png
+          git add playwright/tests/visual/
           if git diff --cached --quiet; then
             echo "No snapshot changes to commit"
           else
