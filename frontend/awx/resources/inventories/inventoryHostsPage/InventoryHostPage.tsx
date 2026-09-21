@@ -45,6 +45,11 @@ export function InventoryHostPage() {
       { label: t('Groups'), page: AwxRoute.InventoryHostGroups },
       { label: t('Jobs'), page: AwxRoute.InventoryHostJobs },
     ];
+  } else if (params.inventory_type === 'constructed_inventory') {
+    tabs = [
+      { label: t('Details'), page: AwxRoute.InventoryHostDetails },
+      { label: t('Jobs'), page: AwxRoute.InventoryHostJobs },
+    ];
   } else {
     tabs = [{ label: t('Details'), page: AwxRoute.InventoryHostDetails }];
   }
